@@ -1,0 +1,100 @@
+@use '../shared';
+
+:host {
+	display: block;
+}
+
+.box {
+	padding: 1.5rem;
+
+	@media (min-width: 640px) {
+		padding: 2rem;
+	}
+}
+
+.eyebrow {
+	margin: 0;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--c-text-muted, #6b6d74);
+}
+
+.title {
+	margin: 0.5rem 0 0;
+	font-size: 1.875rem;
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	color: var(--c-text-strong, #17224f);
+}
+
+.meta,
+.description,
+.tool-description {
+	margin: 0.5rem 0 0;
+	font-size: 0.875rem;
+	line-height: 1.6;
+	color: var(--c-text, #4f5056);
+}
+
+.tools-title {
+	margin: 2rem 0 0;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--c-text-strong, #17224f);
+}
+
+.tools {
+	margin: 0.75rem 0 0;
+	padding: 0;
+	list-style: none;
+	border: 1px solid var(--c-border, #e2e4ea);
+	border-radius: var(--radius, 8px);
+}
+
+.tool {
+	display: grid;
+	gap: 0.25rem;
+	padding: 0.75rem 1rem;
+
+	& + & {
+		border-top: 1px solid var(--c-border, #e2e4ea);
+	}
+}
+
+.tool-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.tool-name {
+	font-weight: 600;
+	color: var(--c-text-strong, #17224f);
+}
+
+.tool-description {
+	margin: 0;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 2rem;
+}
+
+.form {
+	display: grid;
+	gap: 1rem;
+	margin-top: 1.5rem;
+}
+
+.hint {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	margin-top: 1.5rem;
+}

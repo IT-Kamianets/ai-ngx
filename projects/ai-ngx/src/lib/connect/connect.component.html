@@ -1,0 +1,70 @@
+@if (agent.info(); as info) {
+	<section class="ai-card box" aria-labelledby="ai-agent-title">
+		<p class="eyebrow" translate>Connected agent</p>
+		<h1 id="ai-agent-title" class="title">{{ info.agent.name }}</h1>
+		<p class="meta">
+			<span translate>Version</span> {{ info.agent.version }} · <span class="ai-mono">{{ info.model }}</span> ·
+			<span class="ai-mono">{{ agent.connection()?.url }}</span>
+		</p>
+		@if (info.agent.description) {
+			<p class="description">{{ info.agent.description }}</p>
+		}
+
+		<h2 class="tools-title">
+			{{ info.tools.length }} <span [translate]="info.tools.length === 1 ? 'tool' : 'tools'"></span>
+		</h2>
+		@if (info.tools.length) {
+			<ul class="tools" role="list">
+				@for (tool of info.tools; track tool.name) {
+					<li class="tool">
+						<div class="tool-line">
+							<span class="ai-mono tool-name">{{ tool.name }}</span>
+							@for (access of tool.access; track access) {
+								<span class="ai-badge" [class.ai-badge--warning]="access !== 'read'">{{ access }}</span>
+							}
+						</div>
+						<p class="tool-description">{{ tool.description }}</p>
+					</li>
+				}
+			</ul>
+		}
+
+		<div class="actions">
+			<button wbutton icon="arrow_forward" iconPos="right" (wClick)="continue.emit()">
+				<span translate>Open projects</span>
+			</button>
+			<button wbutton type="secondary" [outlined]="true" (wClick)="change()">
+				<span translate>Change agent</span>
+			</button>
+		</div>
+	</section>
+} @else {
+	<section class="ai-card box" aria-labelledby="ai-connect-title">
+		<h1 id="ai-connect-title" class="title" translate>Connect to an agent</h1>
+		<p class="description" translate>Use the address and token the agent prints when it starts.</p>
+
+		<form class="form" novalidate (submit)="connect($event)">
+			<winput label="Agent address" type="text" name="agent-url" autocomplete="url" [required]="true" [formField]="connectForm.url" />
+			<winput label="Token" type="password" name="agent-token" autocomplete="off" [required]="tokenRequired()" [formField]="connectForm.token" />
+
+			@if (error(); as message) {
+				<div class="ai-alert" role="alert">
+					<span class="material-symbols-outlined ai-icon" aria-hidden="true">error</span>
+					<p>{{ message }}</p>
+				</div>
+			}
+
+			<div>
+				<button wbutton [loading]="busy()"><span translate>Connect</span></button>
+			</div>
+		</form>
+
+		<div class="ai-hint hint">
+			<ng-content />
+			<span translate>The token stays on this device.</span>
+			@if (agent.connection()) {
+				<button type="button" class="ai-link-btn" (click)="forget()" translate>Forget saved token</button>
+			}
+		</div>
+	</section>
+}

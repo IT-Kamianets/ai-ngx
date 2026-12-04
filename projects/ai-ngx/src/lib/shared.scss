@@ -1,0 +1,103 @@
+// Pieces every ai-ngx component uses. Colors and radii come from the ngx-default theme tokens, with
+// fallbacks so the components still read well in an app without them.
+
+.ai-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.ai-mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.875em;
+	letter-spacing: 0;
+}
+
+.ai-icon {
+	font-size: 1.25rem;
+	line-height: 1;
+}
+
+.ai-icon-sm {
+	font-size: 1rem;
+	line-height: 1;
+}
+
+.ai-alert {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--c-danger-border, #f4c3be);
+	border-radius: var(--radius, 8px);
+	background: var(--c-danger-surface, #fdecea);
+	color: var(--c-danger-text, #a3261f);
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+.ai-hint {
+	font-size: 0.8125rem;
+	line-height: 1.6;
+	color: var(--c-text-muted, #6b6d74);
+}
+
+.ai-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0.125rem 0.5rem;
+	border: 1px solid var(--c-border, #e2e4ea);
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 500;
+	white-space: nowrap;
+	color: var(--c-text, #4f5056);
+}
+
+.ai-badge--warning {
+	border-color: var(--c-warning-border, #f2d49b);
+	background: var(--c-warning-surface, #fff5e0);
+	color: var(--c-warning-text, #7a4b00);
+}
+
+.ai-badge--success {
+	border-color: var(--c-success-border, #b7e0c7);
+	background: var(--c-success-surface, #e8f6ee);
+	color: var(--c-success-text, #17673a);
+}
+
+.ai-badge--danger {
+	border-color: var(--c-danger-border, #f4c3be);
+	background: var(--c-danger-surface, #fdecea);
+	color: var(--c-danger-text, #a3261f);
+}
+
+.ai-link-btn {
+	padding: 0;
+	font: inherit;
+	color: var(--c-text-strong, #17224f);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+
+.ai-card {
+	border: 1px solid var(--c-border, #e2e4ea);
+	border-radius: calc(var(--radius-card, 10px) * 1.4);
+	background: var(--c-bg-secondary, #fff);
+	box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.06));
+}
+
+.ai-focus:focus-visible {
+	outline: none;
+	box-shadow: var(--focus-ring, 0 0 0 3px rgba(37, 110, 255, 0.35));
+}

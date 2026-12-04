@@ -1,0 +1,38 @@
+{
+	"name": "@wawjs/ai-ngx",
+	"version": "0.1.0",
+	"description": "Angular components of the IT Kamianets AI Framework: agent connection, projects and sessions, and the chat with tool calls and approvals, on @wawjs/ai-client.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/IT-Kamianets/ai-ngx.git"
+	},
+	"homepage": "https://ai.itkamianets.com/packages/ai-ngx",
+	"keywords": [
+		"angular",
+		"agent",
+		"ai",
+		"chat",
+		"itkamianets",
+		"ai-itkp"
+	],
+	"dependencies": {
+		"tslib": "^2.9.0"
+	},
+	"peerDependencies": {
+		"@angular/common": ">=22.0.0",
+		"@angular/core": ">=22.0.0",
+		"@angular/forms": ">=22.0.0",
+		"@angular/router": ">=22.0.0",
+		"@wawjs/ai-client": "^0.1.0",
+		"@wawjs/ngx-translate": ">=22.0.17",
+		"@wawjs/ngx-ui": ">=22.0.17"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"sideEffects": false,
+	"exports": {
+		".": "./public-api.ts"
+	}
+}

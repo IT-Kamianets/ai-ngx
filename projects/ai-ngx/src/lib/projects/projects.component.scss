@@ -1,0 +1,183 @@
+@use '../shared';
+
+:host {
+	display: block;
+}
+
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.title {
+	margin: 0;
+	font-size: 1.875rem;
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	color: var(--c-text-strong, #17224f);
+}
+
+.subtitle {
+	margin: 0.25rem 0 0;
+	font-size: 0.875rem;
+	color: var(--c-text, #4f5056);
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.gap-top {
+	margin-top: 1.5rem;
+}
+
+.center {
+	align-items: center;
+}
+
+.grow {
+	flex: 1;
+	margin: 0;
+}
+
+.empty {
+	margin-top: 2rem;
+	padding: 2rem;
+	text-align: center;
+}
+
+.empty-title {
+	margin: 0 0 0.5rem;
+	font-size: 1.125rem;
+	font-weight: 600;
+	color: var(--c-text-strong, #17224f);
+}
+
+.groups {
+	display: grid;
+	gap: 1.5rem;
+	margin-top: 2rem;
+}
+
+.project-text {
+	min-width: 0;
+}
+
+.project-name {
+	margin: 0;
+	overflow: hidden;
+	font-size: 1.125rem;
+	font-weight: 600;
+	color: var(--c-text-strong, #17224f);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.none {
+	margin: 0;
+	padding: 0 1.25rem 1.25rem;
+}
+
+.name-form {
+	display: grid;
+	gap: 1rem;
+	padding: 1.25rem;
+}
+
+.form-title {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--c-text-strong, #17224f);
+}
+
+ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.project-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 1rem 1.25rem;
+}
+
+.session-list {
+	border-top: 1px solid var(--c-border, #e2e4ea);
+}
+
+.session-row {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+
+	& + & {
+		border-top: 1px solid var(--c-border, #e2e4ea);
+	}
+}
+
+.session-link {
+	display: grid;
+	flex: 1;
+	min-width: 0;
+	gap: 0.125rem;
+	padding: 0.625rem 0.75rem;
+	border-radius: var(--radius, 8px);
+
+	&:hover {
+		background: var(--c-bg-tertiary);
+	}
+}
+
+.session-title {
+	overflow: hidden;
+	font-weight: 500;
+	color: var(--c-text-strong);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.session-meta {
+	overflow: hidden;
+	font-size: 0.8125rem;
+	color: var(--c-text-muted);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.session-move {
+	flex-shrink: 0;
+	max-width: 11rem;
+	min-height: 2.75rem;
+	padding: 0 0.5rem;
+	border: 1px solid var(--c-border, #e2e4ea);
+	border-radius: var(--radius, 8px);
+	background: var(--c-bg-primary);
+	color: var(--c-text);
+	font: inherit;
+	font-size: 0.8125rem;
+}
+
+@media (max-width: 30rem) {
+	.session-row {
+		flex-wrap: wrap;
+		padding-bottom: 0.5rem;
+	}
+
+	.session-move {
+		max-width: none;
+		width: 100%;
+		margin-left: 0.75rem;
+	}
+}

@@ -1,0 +1,36 @@
+{
+	"name": "ai-ngx-workspace",
+	"private": true,
+	"description": "Workspace of @wawjs/ai-ngx: Angular components of the IT Kamianets AI Framework.",
+	"license": "MIT",
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"build": "ng build ai-ngx --configuration production",
+		"test": "npm run build && node --test \"test/**/*.test.mjs\"",
+		"publish:lib": "npm run build && npm publish ./dist/ai-ngx --access public"
+	},
+	"dependencies": {
+		"@angular/common": "22.3.0",
+		"@angular/compiler": "22.3.0",
+		"@angular/core": "22.3.0",
+		"@angular/forms": "22.3.0",
+		"@angular/platform-browser": "22.3.0",
+		"@angular/router": "22.3.0",
+		"@wawjs/ai-client": "^0.1.0",
+		"@wawjs/ngx-core": "22.0.17",
+		"@wawjs/ngx-translate": "22.0.17",
+		"@wawjs/ngx-ui": "22.0.17",
+		"@angular/cdk": "22.3.0",
+		"rxjs": "7.8.2",
+		"tslib": "2.9.1"
+	},
+	"devDependencies": {
+		"@angular/build": "22.3.0",
+		"@angular/cli": "22.3.0",
+		"@angular/compiler-cli": "22.3.0",
+		"ng-packagr": "22.3.0",
+		"typescript": "6.0.3"
+	}
+}
