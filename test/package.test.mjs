@@ -49,5 +49,5 @@ test('every translated string of the templates has Ukrainian', async () => {
 		}
 	}
 	assert.deepEqual(missing, []);
-	for (const value of Object.values(lib.AI_NGX_UA)) assert.ok(!value.includes('—'), 'no em dash');
+	for (const value of Object.values(lib.AI_NGX_UA)) assert.ok(!value.includes(String.fromCharCode(0x2014)), 'no em dash');
 });
