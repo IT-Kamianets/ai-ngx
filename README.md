@@ -5,7 +5,7 @@ Angular components of the [IT Kamianets AI Framework](https://ai.itkamianets.com
 sessions, and chat with it (streamed replies, tool calls, approvals, stop). The agent holds the data and the
 logic; these components only show it.
 
-> Status: **0.1.0**, for `ai-api-schema` 0.2 and Angular 22. Built for apps on
+> Status: **0.1.1**, for `ai-api-schema` 0.2 and Angular 22. Built for apps on
 > [ngx-default](https://github.com/IT-Kamianets/ngx-default) (`@wawjs/ngx-ui`, `@wawjs/ngx-translate`, theme
 > tokens, the Material Symbols icon font).
 

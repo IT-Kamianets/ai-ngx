@@ -104,7 +104,9 @@ export class AiAgentStore {
 
 /** Pages that talk to the agent need a checked connection; a reload resumes the saved one. */
 export const aiConnectedGuard: CanActivateFn = async (_route, state) => {
+	// inject() works only before the first await of a guard.
 	const agent = inject(AiAgentStore);
+	const router = inject(Router);
 	if (agent.connected() || (await agent.resume())) return true;
-	return inject(Router).createUrlTree([agent.config.connectPath ?? '/connect'], { queryParams: { next: state.url } });
+	return router.createUrlTree([agent.config.connectPath ?? '/connect'], { queryParams: { next: state.url } });
 };
