@@ -1,6 +1,6 @@
 {
 	"name": "@wawjs/ai-ngx",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "Angular components of the IT Kamianets AI Framework: agent connection, projects and sessions, and the chat with tool calls and approvals, on @wawjs/ai-client.",
 	"license": "MIT",
 	"repository": {
@@ -24,7 +24,7 @@
 		"@angular/core": ">=22.0.0",
 		"@angular/forms": ">=22.0.0",
 		"@angular/router": ">=22.0.0",
-		"@wawjs/ai-client": "^0.1.0",
+		"@wawjs/ai-client": "^0.1.1",
 		"@wawjs/ngx-translate": ">=22.0.17",
 		"@wawjs/ngx-ui": ">=22.0.17"
 	},

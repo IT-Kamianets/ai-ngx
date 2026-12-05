@@ -45,6 +45,8 @@ export class AiProjectsComponent {
 	readonly agentName = input('');
 	/** Session links point at sessionPath + id; a plain click emits open instead, for the app's router. */
 	readonly sessionPath = input('/session/');
+	/** The model new sessions run on (an id from AgentClient.models()); empty for the agent's default. */
+	readonly model = input('');
 
 	/** A session to open: an existing one clicked, or a new one just created. */
 	readonly open = output<string>();
@@ -151,7 +153,10 @@ export class AiProjectsComponent {
 		this.creatingIn.set(projectId ?? '');
 		this.actionError.set(null);
 		try {
-			const session = await this.client().createSession(projectId ? { projectId } : {});
+			const session = await this.client().createSession({
+				...(projectId ? { projectId } : {}),
+				...(this.model() ? { model: this.model() } : {}),
+			});
 			this.open.emit(session.id);
 		} catch (error) {
 			this.actionError.set(describeError(error));

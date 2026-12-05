@@ -45,7 +45,7 @@ providers: [
 | `provideAiAgent({ storageKey, defaultUrl?, connectPath? })`, `AiAgentStore` | The saved connection (this device's storage only), `client()`, `info()`, `connect()`, `resume()`, `disconnect()`, `forget()`. |
 | `aiConnectedGuard` | Lets a page open once the agent answered; a reload resumes the saved connection, otherwise it goes to `connectPath?next=...`. |
 | `<ai-connect>` | Address (http(s) or a site path such as `/agents/my-agent`) and token, then the agent card with model and tools. Inputs: `tokenRequired`. Outputs: `connected`, `continue`. Content: a hint on how to start the agent. |
-| `<ai-projects>` | Projects and sessions from the agent: create, rename, delete (sessions stay), new session, move, delete a session. Inputs: `client`, `agentName`, `sessionPath`. Output: `open` (session id). Method: `reload()`. |
+| `<ai-projects>` | Projects and sessions from the agent: create, rename, delete (sessions stay), new session, move, delete a session. Inputs: `client`, `agentName`, `sessionPath`, `model` (new sessions run on it; empty for the agent's default). Output: `open` (session id). Method: `reload()`. |
 | `<ai-chat>` | One session: transcript, streaming, tool calls, approvals (Deny, Always for this session, Approve), Stop or Esc, queued message. Inputs: `client`, `sessionId`, `agentName`. Outputs: `loaded` (the session), `turnEnded`. |
 | `AI_NGX_UA` | Ukrainian for every string the components show. |
 

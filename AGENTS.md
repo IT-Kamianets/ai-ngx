@@ -4,7 +4,7 @@
 and sessions, chat. They show what the agent holds and send what the user does; **no logic of their own
 that the agent's terminal could not also do**. Add features to the agent (`ai-core`, the CLI) first.
 
-Status: 0.1.1 (0.1.1: `aiConnectedGuard` injects before awaiting; space before the agent name in `<ai-projects>`). Moved from `ai-constructor-app` (its connect, projects and session pages). Projects now come
+Status: 0.1.2 (0.1.2: `<ai-projects [model]>` for the model new sessions run on; 0.1.1: `aiConnectedGuard` injects before awaiting; space before the agent name in `<ai-projects>`). Moved from `ai-constructor-app` (its connect, projects and session pages). Projects now come
 from the agent (`ai-api-schema` 0.2), not from Firestore.
 
 ## Layout
