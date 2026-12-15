@@ -43,11 +43,14 @@ from the agent (`ai-api-schema` 0.2), not from Firestore.
 - CI also checks for a changeset, runs `node scripts/release.mjs --dry-run`, and publishes a pkg.pr.new preview.
   `npm run release:dry-run` shows what would ship.
 - Package files: `README.md`, `AI.md` (for coding agents) and `BREAKING.md` live in `projects/ai-ngx` and ship; write
-  no `CHANGELOG.md` by hand, Changesets writes it. A change to `README.md` or `AI.md` is a patch.
+  no `CHANGELOG.md` by hand after 22.0.0, Changesets writes it. A change to `README.md` or `AI.md` is a patch.
 - Dependencies: `@wawjs/ai-client`, `@wawjs/ngx-translate` and `@wawjs/ngx-ui` are `dependencies` with `^` ranges
   (`allowedNonPeerDependencies: ["^@wawjs/"]` in `angular.json`); Angular peers use `^22.0.0`, never `>=`.
-- Version: the package is 0.x. The rule says the major follows the Angular major (22.x.y); the scheme is an owner
-  decision, do not change the version by hand.
+- Version: the major follows the Angular major, because the package is used by Angular only (owner decision
+  2026-12-16): `22.x.y` supports Angular 22 (peers `^22.0.0`). 22.0.0 is the exception: its version was set by hand
+  (a major from 0.1.2 would be 1.0.0), its `CHANGELOG.md` entry was written by hand, and merging that pull request
+  publishes it directly (no changeset, so the Release workflow goes straight to `scripts/release.mjs`). After
+  that, every change is a changeset and a patch or minor.
 
 ## Writing and commits
 
