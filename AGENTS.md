@@ -16,7 +16,9 @@ from the agent (`ai-api-schema` 0.2), not from Firestore.
 | `projects/ai-ngx/src/lib/{connect,projects,chat}/` | The components. |
 | `projects/ai-ngx/src/lib/shared.scss` | `ai-*` helper classes, used by every component (`@use '../shared'`). |
 | `projects/ai-ngx/src/lib/i18n.ts` | `AI_NGX_UA`: Ukrainian for every string. |
+| `projects/ai-ngx/{AI,BREAKING}.md` | Shipped with the package. |
 | `test/package.test.mjs` | Checks the built package in Node. |
+| `.changeset/`, `scripts/release.mjs`, `.github/` | The release from pull requests. |
 
 ## Rules
 
@@ -31,9 +33,21 @@ from the agent (`ai-api-schema` 0.2), not from Firestore.
 
 ## Commands and releases
 
-- `npm test`: production build, then `node --test`. CI runs it on every push.
-- Published to npm as `@wawjs/ai-ngx` from `dist/ai-ngx` when the owner asks for a release; no tags or
-  GitHub releases. `@wawjs/ai-client` is a peer dependency.
+- `npm test`: production build, then `node --test`. CI runs it on every push and pull request.
+- Releases come only from pull requests, the way `WebArtWork/ngx-packages` does it (see `CONTRIBUTING.md`). Each
+  change that ships adds a changeset (`.changeset/<topic>.md`, `'@wawjs/ai-ngx': patch|minor`, one or two sentences
+  for app developers). The owner merges; the Release workflow then opens "chore(release): publish", and merging that
+  one publishes `dist/ai-ngx` with `scripts/release.mjs` (npm trusted publishing over OIDC, provenance, no npm token),
+  tags `@wawjs/ai-ngx@<version>` and creates the GitHub release. Agents open pull requests and never merge, tag,
+  publish or create a release by hand. The trusted publisher on npmjs.com is `IT-Kamianets/ai-ngx` with `release.yml`.
+- CI also checks for a changeset, runs `node scripts/release.mjs --dry-run`, and publishes a pkg.pr.new preview.
+  `npm run release:dry-run` shows what would ship.
+- Package files: `README.md`, `AI.md` (for coding agents) and `BREAKING.md` live in `projects/ai-ngx` and ship; write
+  no `CHANGELOG.md` by hand, Changesets writes it. A change to `README.md` or `AI.md` is a patch.
+- Dependencies: `@wawjs/ai-client`, `@wawjs/ngx-translate` and `@wawjs/ngx-ui` are `dependencies` with `^` ranges
+  (`allowedNonPeerDependencies: ["^@wawjs/"]` in `angular.json`); Angular peers use `^22.0.0`, never `>=`.
+- Version: the package is 0.x. The rule says the major follows the Angular major (22.x.y); the scheme is an owner
+  decision, do not change the version by hand.
 
 ## Writing and commits
 
@@ -45,4 +59,5 @@ from the agent (`ai-api-schema` 0.2), not from Firestore.
 - On Windows, build from a path with an uppercase drive letter (`C:\...`, as PowerShell gives it). From
   `c:\...` the library builder emits the declarations but then cannot find `public-api.d.ts`
   (`UNRESOLVED_ENTRY`). CI on Linux is not affected.
-- `@wawjs/ai-client` must stay a peer dependency: the library builder refuses other dependencies.
+- A new `@wawjs/*` dependency needs `allowedNonPeerDependencies` (`^@wawjs/`) in `angular.json`, or the library
+  builder refuses it. Any other dependency must be a peer or be listed there on purpose.

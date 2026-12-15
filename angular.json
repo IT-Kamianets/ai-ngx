@@ -15,7 +15,13 @@
 					"options": {
 						"tsConfig": "projects/ai-ngx/tsconfig.lib.json",
 						"outputPath": "dist/ai-ngx",
-						"assets": ["projects/ai-ngx/README.md", "LICENSE"]
+						"assets": [
+							"projects/ai-ngx/README.md",
+							"projects/ai-ngx/AI.md",
+							"projects/ai-ngx/BREAKING.md",
+							"LICENSE"
+						],
+						"allowedNonPeerDependencies": ["^@wawjs/"]
 					},
 					"configurations": {
 						"production": { "tsConfig": "projects/ai-ngx/tsconfig.lib.prod.json" },
