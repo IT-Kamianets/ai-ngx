@@ -12,7 +12,7 @@ logic; these components only show it.
 ## Install
 
 ```bash
-npm install @wawjs/ai-ngx @wawjs/ai-client
+npm install @wawjs/ai-ngx
 ```
 
 ## Use
