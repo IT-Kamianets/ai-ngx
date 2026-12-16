@@ -19,6 +19,7 @@
 							"projects/ai-ngx/README.md",
 							"projects/ai-ngx/AI.md",
 							"projects/ai-ngx/BREAKING.md",
+							"projects/ai-ngx/CHANGELOG.md",
 							"LICENSE"
 						],
 						"allowedNonPeerDependencies": ["^@wawjs/"]
