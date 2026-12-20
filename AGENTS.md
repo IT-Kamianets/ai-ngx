@@ -44,7 +44,7 @@ from the agent (`ai-api-schema` 0.2), not from Firestore.
   `npm run release:dry-run` shows what would ship.
 - Package files: `README.md`, `AI.md` (for coding agents) and `BREAKING.md` live in `projects/ai-ngx` and ship; write
   no `CHANGELOG.md` by hand after 22.0.0, Changesets writes it. A change to `README.md` or `AI.md` is a patch.
-- Dependencies: `@wawjs/ai-client`, `@wawjs/ngx-translate` and `@wawjs/ngx-ui` are `dependencies` with `^` ranges
+- Dependencies: `@wawjs/ai-client`, `@wawjs/ngx-translate` and `@wawjs/ngx-ui` are `dependencies` at exact versions (owner decision 2026-12-20, never `^`, `~` or `||`)
   (`allowedNonPeerDependencies: ["^@wawjs/"]` in `angular.json`); Angular peers use `^22.0.0`, never `>=`.
 - Version: the major follows the Angular major, because the package is used by Angular only (owner decision
   2026-12-16): `22.x.y` supports Angular 22 (peers `^22.0.0`). 22.0.0 is the exception: its version was set by hand

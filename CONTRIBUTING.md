@@ -49,8 +49,8 @@ Nobody publishes, tags or creates a GitHub release by hand. `npm run release:dry
 ## Dependencies
 
 - Our own packages (`@wawjs/ai-client`, `@wawjs/ngx-ui`, `@wawjs/ngx-translate`) are `dependencies` of the library
-  with a `^` range, listed in `allowedNonPeerDependencies` (`^@wawjs/`) in `angular.json`. Changesets raises them
-  (`updateInternalDependencies: "minor"`); a lower package is released first and npm must serve it before a range
-  is raised here.
+  at an exact version (owner decision 2026-12-20: never `^`, `~` or `||`; `.npmrc` has `save-exact=true`), listed in
+  `allowedNonPeerDependencies` (`^@wawjs/`) in `angular.json`. A lower package is released first and npm must serve it
+  before a pull request raises its exact version here.
 - Angular packages, `@angular/cdk` and `rxjs` are `peerDependencies` with a caret range of the Angular major, never
   `>=`.
